@@ -36,6 +36,17 @@ function toPost(page: PageObjectResponse): Post {
   };
 }
 
+// 글 목록에서 카테고리별 글 수를 집계한다 (글이 많은 순)
+export function getCategoryCounts(posts: Post[]): { name: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const post of posts) {
+    if (post.category) counts.set(post.category, (counts.get(post.category) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([name, count]) => ({ name, count }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, "ko"));
+}
+
 export type BlockWithChildren = BlockObjectResponse & {
   children?: BlockWithChildren[];
 };

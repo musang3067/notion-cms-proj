@@ -16,8 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Starter Kit",
-  description: "Next.js v15, TypeScript, TailwindCSS v4, shadcn/ui로 구성된 스타터 킷입니다.",
+  title: {
+    default: "BOF 경쟁차 조사",
+    template: "%s | BOF 경쟁차 조사",
+  },
+  description: "Body-on-Frame 플랫폼 경쟁차 조사 타임라인과 인사이트 로그입니다.",
 };
 
 export default function RootLayout({
